@@ -1,0 +1,45 @@
+{
+  "name": "smartapi-playwright",
+  "version": "1.0.0",
+  "description": "Professional API Automation Framework using Playwright JS with Token Auth, Schema Validation, Dynamic Test Data, Parallel Execution and Allure HTML Reports",
+  "author": "SmartAPI Framework",
+  "license": "MIT",
+  "keywords": [
+    "playwright",
+    "api-automation",
+    "rest-api",
+    "token-auth",
+    "schema-validation",
+    "allure",
+    "testing"
+  ],
+  "scripts": {
+    "test": "playwright test",
+    "test:auth": "playwright test tests/auth/",
+    "test:bookings": "playwright test tests/bookings/",
+    "test:users": "playwright test tests/users/",
+    "test:health": "playwright test tests/health/",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:parallel": "playwright test --workers=4",
+    "test:headed": "playwright test --headed",
+    "test:debug": "PWDEBUG=1 playwright test",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:serve": "allure serve allure-results",
+    "report": "playwright show-report playwright-report",
+    "clean": "rm -rf allure-results allure-report playwright-report test-results",
+    "test:full": "npm run clean && npm run test && npm run allure:generate"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^9.3.0",
+    "@playwright/test": "^1.48.2",
+    "allure-playwright": "^3.0.8",
+    "allure-js-commons": "^3.0.8"
+  }
+}
